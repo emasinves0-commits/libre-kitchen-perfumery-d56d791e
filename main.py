@@ -30,8 +30,7 @@ NOTES = [
 ]
 
 
-def main():
-    text = ENTRY
+def validate(text):
     assert 1 <= len(text) <= 800, f"entry length {len(text)} out of range"
     assert text.strip(), "entry is whitespace only"
     lowered = text.lower()
@@ -43,6 +42,13 @@ def main():
     assert oils == 20, f"note oils sum to {oils}g, not 20g"
     total = oils + ALCOHOL_GRAMS
     assert total == 100 and oils / total == 0.20
+    assert "patch test" in lowered, "missing patch-test safety note"
+    assert "14 days" in text, "missing maceration time"
+
+
+def main():
+    text = ENTRY
+    validate(text)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="") as f:
